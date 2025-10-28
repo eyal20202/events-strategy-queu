@@ -1,0 +1,12 @@
+com\example\processor\messaging\KafkaEventListener.class
+com\example\processor\strategy\AmountByTypeStrategy.class
+com\example\processor\domain\EventFactory.class
+com\example\processor\strategy\TotalCountStrategy.class
+com\example\processor\config\ProcessorConfig.class
+com\example\processor\service\EventAggregationService.class
+com\example\processor\repo\MetricsRepository.class
+com\example\processor\domain\Event.class
+com\example\processor\repo\RedisMetricsRepository.class
+com\example\processor\EventProcessorApplication.class
+com\example\processor\strategy\AggregationStrategy.class
+com\example\processor\strategy\CompositeAggregationStrategy.class

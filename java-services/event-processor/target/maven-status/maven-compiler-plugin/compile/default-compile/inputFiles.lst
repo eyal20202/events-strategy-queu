@@ -1,0 +1,12 @@
+C:\Users\eyal2\CascadeProjects\microserices\java-services\event-processor\src\main\java\com\example\processor\config\ProcessorConfig.java
+C:\Users\eyal2\CascadeProjects\microserices\java-services\event-processor\src\main\java\com\example\processor\domain\Event.java
+C:\Users\eyal2\CascadeProjects\microserices\java-services\event-processor\src\main\java\com\example\processor\domain\EventFactory.java
+C:\Users\eyal2\CascadeProjects\microserices\java-services\event-processor\src\main\java\com\example\processor\EventProcessorApplication.java
+C:\Users\eyal2\CascadeProjects\microserices\java-services\event-processor\src\main\java\com\example\processor\messaging\KafkaEventListener.java
+C:\Users\eyal2\CascadeProjects\microserices\java-services\event-processor\src\main\java\com\example\processor\repo\MetricsRepository.java
+C:\Users\eyal2\CascadeProjects\microserices\java-services\event-processor\src\main\java\com\example\processor\repo\RedisMetricsRepository.java
+C:\Users\eyal2\CascadeProjects\microserices\java-services\event-processor\src\main\java\com\example\processor\service\EventAggregationService.java
+C:\Users\eyal2\CascadeProjects\microserices\java-services\event-processor\src\main\java\com\example\processor\strategy\AggregationStrategy.java
+C:\Users\eyal2\CascadeProjects\microserices\java-services\event-processor\src\main\java\com\example\processor\strategy\AmountByTypeStrategy.java
+C:\Users\eyal2\CascadeProjects\microserices\java-services\event-processor\src\main\java\com\example\processor\strategy\CompositeAggregationStrategy.java
+C:\Users\eyal2\CascadeProjects\microserices\java-services\event-processor\src\main\java\com\example\processor\strategy\TotalCountStrategy.java

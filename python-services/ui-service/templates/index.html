@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Realtime Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <h1>Realtime Dashboard</h1>
+  <div>
+    <label>Mode:</label>
+    <button data-mode="polling">Polling</button>
+    <button data-mode="ws">WebSocket</button>
+    <button data-mode="sse">SSE</button>
+  </div>
+  <div id="metrics">
+    <p>Total: <span id="total">{{ metrics.total }}</span></p>
+    <p>Unique Customers: <span id="unique">{{ metrics.unique_customers }}</span></p>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

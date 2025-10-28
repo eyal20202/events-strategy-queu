@@ -1,0 +1,101 @@
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+    ports:
+      - "2181:2181"
+#    healthcheck:
+#      test: ["CMD", "bash", "-c", "echo ruok | nc -w 2 localhost 2181 | grep imok"]
+#      interval: 10s
+#      timeout: 5s
+#      retries: 10
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.0
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+#    healthcheck:
+#      test: ["CMD", "bash", "-lc", "kafka-topics --bootstrap-server localhost:9092 --list"]
+#      interval: 10s
+#      timeout: 10s
+#      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-guest}
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+
+  ui-service:
+    build:
+      context: ./python-services
+      dockerfile: ui-service/Dockerfile
+    env_file: .env
+    depends_on:
+      - analytics-service
+      - redis
+
+  react-ui:
+    build: ./react-ui
+    ports:
+      - "${UI_PORT:-8080}:80"
+    depends_on:
+      - ui-service
+
+  event-producer:
+    build:
+      context: ./python-services
+      dockerfile: event-producer/Dockerfile
+    env_file: .env
+    ports:
+      - "${PRODUCER_PORT:-8000}:8000"
+    depends_on:
+      - kafka
+      - rabbitmq
+      - redis
+
+  analytics-service:
+    build:
+      context: ./python-services
+      dockerfile: analytics-service/Dockerfile
+    env_file: .env
+    ports:
+      - "${ANALYTICS_PORT:-8001}:8001"
+    depends_on:
+      - redis
+
+  retry-worker:
+    build:
+      context: ./python-services
+      dockerfile: retry-worker/Dockerfile
+    env_file: .env
+    depends_on:
+      - rabbitmq
+      - redis
+
+  java-event-processor:
+    build: ./java-services/event-processor
+    env_file: .env
+    ports:
+      - "${JAVA_PROCESSOR_PORT:-8081}:8081"
+    depends_on:
+      - kafka
+      - redis

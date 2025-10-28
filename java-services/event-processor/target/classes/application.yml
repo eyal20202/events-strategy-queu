@@ -1,0 +1,17 @@
+server:
+  port: ${JAVA_PROCESSOR_PORT:8081}
+
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BROKER:kafka:9092}
+    consumer:
+      group-id: demo-processor
+      auto-offset-reset: earliest
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+app:
+  topic: ${KAFKA_TOPIC:events}
+  redis:
+    host: ${REDIS_HOST:redis}
+    port: ${REDIS_PORT:6379}
